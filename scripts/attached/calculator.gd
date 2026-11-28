@@ -45,7 +45,7 @@ var keyboard_shortcuts : Dictionary[String, Callable] = {
 }
 
 var expression = Expression.new()
-var screen_scene = preload("res://Scenes/screen.tscn")
+var screen_scene = preload("res://scenes/screen.tscn")
 
 signal _evaluate(input: String)
 signal new_function(name: String, content: String)

@@ -181,7 +181,7 @@ func _on_n_slider_value_changed(value: float) -> void:
 
 func _on_option_button_item_selected(index: int) -> void:
 	shape_index = index
-	if shape_index == RECTANGLE_SHAPE_INDEX or shape_index == CIRCLE_SHAPE_INDEX:
+	if shape_index == RECTANGLE_SHAPE_INDEX: 
 		function_name_edit.visible = true
 	else:
 		function_name_edit.visible = false
