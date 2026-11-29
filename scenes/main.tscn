@@ -14,6 +14,8 @@
 [sub_resource type="ViewportTexture" id="ViewportTexture_8gbba"]
 viewport_path = NodePath("Sprite3D/SubViewport")
 
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_m3qeg"]
+
 [sub_resource type="ArrayMesh" id="ArrayMesh_choun"]
 custom_aabb = AABB(2.4, 1.165, 0.925, 4.235, 1.65, 3.055)
 
@@ -98,7 +100,7 @@ popup/item_4/id = 4
 [node name="WindowsContainer" type="HBoxContainer" parent="MainControl" unique_id=1102050839]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.75
+anchor_left = 0.725
 anchor_right = 1.0
 anchor_bottom = 0.07
 alignment = 2
@@ -112,6 +114,12 @@ text = "Show Calculator"
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Show Functions"
+
+[node name="Exit" type="Button" parent="MainControl/WindowsContainer" unique_id=2146246873]
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+icon = SubResource("PlaceholderTexture2D_m3qeg")
 
 [node name="LimitVisual" parent="MainControl" unique_id=946458890 instance=ExtResource("6_tefeu")]
 visible = false
@@ -137,3 +145,4 @@ mesh = SubResource("ArrayMesh_choun")
 [connection signal="pressed" from="MainControl/SettingsContainer/ShowGraphSettings" to="MainControl" method="_on_show_graph_settings_pressed"]
 [connection signal="pressed" from="MainControl/WindowsContainer/ShowCalculator" to="MainControl" method="_on_show_calculator_pressed"]
 [connection signal="pressed" from="MainControl/WindowsContainer/ShowFunctionsDisplay" to="MainControl" method="_on_show_functions_display_pressed"]
+[connection signal="pressed" from="MainControl/WindowsContainer/Exit" to="MainControl" method="_on_exit_pressed"]

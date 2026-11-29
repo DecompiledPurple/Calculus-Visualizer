@@ -71,12 +71,21 @@ func _process(_delta: float) -> void:
 		movement_modifier *= MOVE_SPEED_MULTIPLIER
 	position += movement_vector.normalized() * movement_modifier
 
+var rot_x: float = 0 
+var rot_y: float = 0
+
 func _input(event: InputEvent) -> void:
+	if Input.is_action_just_pressed("MOVE_CAMERA"):
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	if Input.is_action_just_released("MOVE_CAMERA"):
+		Input.mouse_mode = Input.MOUSE_MODE_CONFINED
 	if event is InputEventMouseMotion and Input.is_action_pressed("MOVE_CAMERA"):
-		rotate_x(-event.screen_relative.y * MOUSE_SENSITIVITY)
-		rotate_y(-event.screen_relative.x * MOUSE_SENSITIVITY)
-		# something seems to be trying to roll instead of move pitch
-		rotation.z = 0
+		rot_x -= event.screen_relative.x * MOUSE_SENSITIVITY
+		rot_y -= event.screen_relative.y * MOUSE_SENSITIVITY
+		transform.basis = Basis()
+		rotate_object_local(Vector3.UP, rot_x)
+		rotate_object_local(Vector3.RIGHT, rot_y)
+
 	elif event.is_action("GLOBAL_MOVEMENT_TOGGLE"):
 		if movement_global:
 			movement_global = false
@@ -98,6 +107,8 @@ func _input(event: InputEvent) -> void:
 		geometric_iteration_index += 1
 		visual_subject.geometric_index = geometric_iteration_index
 		view_geometric_point(geometric_iteration_index)
+
+
 
 func on_geometric_view_entered(sum_positions: Array[Vector2], subject_is_base_integral: bool = true) -> void:
 	if subject_is_base_integral:

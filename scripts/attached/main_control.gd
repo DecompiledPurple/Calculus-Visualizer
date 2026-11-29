@@ -17,3 +17,6 @@ func _on_show_calculator_pressed() -> void:
 
 func _on_show_functions_display_pressed() -> void:
 	functions_display.visible = true
+
+func _on_exit_pressed() -> void:
+	get_tree().quit()
